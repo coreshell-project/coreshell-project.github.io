@@ -25,6 +25,8 @@ h2{font-family:Georgia,"Songti SC",serif;font-size:24px;margin:36px 0 8px}
 .links{font-size:15px;margin:20px 0 0}
 .links a{color:var(--red);margin-right:18px;font-weight:600}
 .flow{font-variant-numeric:tabular-nums}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;overflow-x:auto;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0}
+.step{font-weight:600;margin:14px 0 0}
 footer{color:var(--mut);font-size:13px;margin-top:44px;border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:560px){h1{font-size:34px}main{padding-top:76px}}
 </style>
@@ -72,6 +74,28 @@ footer{color:var(--mut);font-size:13px;margin-top:44px;border-top:1px solid var(
 <a href="https://coreshell-project.github.io/coreshell/?demo=sudoku" data-en="Sudoku" data-zh="数独">Sudoku</a>
 <a href="https://coreshell-project.github.io/coreshell/?demo=matilda" data-en="Tiling" data-zh="瓷砖">Tiling</a>
 </p>
+</div>
+
+<h2 data-en="Run it locally" data-zh="本地跑起来">Run it locally</h2>
+<div class="card">
+<p data-en="The framework is open source in the repository's src/ directory. You need Python 3 and numpy. bubblewrap (bwrap) is optional — it sandboxes Python lifecycle cores; without it that form is declared unsupported, everything else runs." data-zh="框架在仓库 src/ 目录开源。需要 Python 3 和 numpy。bubblewrap（bwrap）可选——给 Python 生命周期核做沙箱；没有它该形态明说不支持，其余照跑。">The framework is open source in the repository's src/ directory. You need Python 3 and numpy. bubblewrap (bwrap) is optional — it sandboxes Python lifecycle cores; without it that form is declared unsupported, everything else runs.</p>
+<p class="step" data-en="1. Clone and try a core" data-zh="1. 克隆，试一颗核">1. Clone and try a core</p>
+<pre>git clone https://github.com/coreshell-project/coreshell.git
+cd coreshell/src
+python3 ab_hub.py '{"op":"CALC","expr":"3+4*5"}'
+python3 ab_hub.py '{"op":"ASK","q":"go的过去式是什么"}'</pre>
+<p class="step" data-en="2. Verify your copy" data-zh="2. 验一遍你的副本">2. Verify your copy</p>
+<pre>python3 cores/check_registry.py
+python3 cores/check_native_protocol.py
+python3 cores/check_lifecycle.py</pre>
+<p class="step" data-en="3. Connect your model — three doors, same shell" data-zh="3. 接你的模型——三扇门，同一个壳">3. Connect your model — three doors, same shell</p>
+<p class="mut" data-en="Native protocol coreshell/1 over stdio JSON Lines:" data-zh="原生协议 coreshell/1，stdio JSON Lines：">Native protocol coreshell/1 over stdio JSON Lines:</p>
+<pre>python3 cores/native_protocol.py --caller operator</pre>
+<p class="mut" data-en="MCP server (stdio) — add it to your harness's MCP config and the model gets coreshell_* tools:" data-zh="MCP server（stdio）——加进你的 harness 的 MCP 配置，模型就拿到 coreshell_* 工具：">MCP server (stdio) — add it to your harness's MCP config and the model gets coreshell_* tools:</p>
+<pre>python3 cores/mcp_server.py --caller operator</pre>
+<p class="mut" data-en="HTTP/WebSocket binding (loopback by default, port 8765):" data-zh="HTTP/WebSocket 绑定（默认回环，端口 8765）：">HTTP/WebSocket binding (loopback by default, port 8765):</p>
+<pre>python3 cores/http_ws_binding.py --caller operator</pre>
+<p data-en="Trained weights are not included: evolved and distilled cores are registered but refuse cleanly in the open edition, and default routing uses the exact code cores. Grow your own cores through the lifecycle — propose, verify, register." data-zh="训练权重未包含：进化核与蒸馏核登记在册，开源版里干净拒绝，默认路由走精确代码核。自己的核经生命周期长：提议、验算、登记。">Trained weights are not included: evolved and distilled cores are registered but refuse cleanly in the open edition, and default routing uses the exact code cores. Grow your own cores through the lifecycle — propose, verify, register.</p>
 </div>
 
 <p class="mut" data-en="The reference implementation is open source. Protocol text is MIT; framework code is MIT+NO CLAUDE. Trained weights are not published." data-zh="参考实现已开源。协议文本 MIT，框架代码 MIT+NO CLAUDE。训练权重不发布。">The reference implementation is open source. Protocol text is MIT; framework code is MIT+NO CLAUDE. Trained weights are not published.</p>
