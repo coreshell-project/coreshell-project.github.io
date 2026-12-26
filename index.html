@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoreShell — exact execution for language models</title>
+<meta name="description" content="CoreShell: a large model schedules, verifiable small cores execute. 56 cores, 38 tools, continual learning by growing cores.">
+<style>
+:root{--bg:#fcf9f2;--ink:#1e1e1e;--mut:#726c63;--red:#a63a2b;--line:#e5ded0;--card:#fffdf8}
+@media(prefers-color-scheme:dark){:root{--bg:#171512;--ink:#ece6da;--mut:#a39a8b;--red:#d97a63;--line:#33302a;--card:#1f1c18}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:break-word}
+main{max-width:880px;margin:0 auto;padding:28px 20px 64px;border-left:3px solid var(--red)}
+.top{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+h1{font-family:Georgia,"Songti SC",serif;font-size:44px;margin:18px 0 4px}
+h2{font-family:Georgia,"Songti SC",serif;font-size:24px;margin:36px 0 8px}
+.lead{color:var(--mut);margin:0 0 8px;font-size:18px}
+.nums{display:flex;gap:28px;flex-wrap:wrap;margin:24px 0 8px}
+.nums div{min-width:110px}
+.nums b{display:block;font-size:34px;color:var(--red);font-variant-numeric:tabular-nums;line-height:1.1}
+.nums span{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:14px 0}
+.card p{margin:0 0 8px}.card p:last-child{margin-bottom:0}
+.mut{color:var(--mut)}
+.links{font-size:15px;margin:20px 0 0}
+.links a{color:var(--red);margin-right:18px;font-weight:600}
+.flow{font-variant-numeric:tabular-nums}
+footer{color:var(--mut);font-size:13px;margin-top:44px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:560px){h1{font-size:34px}main{padding-top:76px}}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+<button class="pill" id="langBtn" type="button">中文</button>
+<a class="pill" href="https://x.com/_chinaflow" rel="noopener">𝕏 <span data-en="About" data-zh="关于我">About</span></a>
+</div>
+
+<h1>CoreShell <span data-en="" data-zh="核壳"></span></h1>
+<p class="lead" data-en="A large model schedules. Verifiable small cores execute. What cannot be verified is refused, not guessed." data-zh="大模型调度，可验证小核执行。验不了的拒绝，不猜。">A large model schedules. Verifiable small cores execute. What cannot be verified is refused, not guessed.</p>
+<p class="links">
+<a href="https://coreshell-project.github.io/coreshell/" data-en="Live demos" data-zh="在线演示">Live demos</a>
+<a href="https://github.com/coreshell-project/coreshell" data-en="Repository" data-zh="仓库">Repository</a>
+<a href="https://github.com/coreshell-project/coreshell/blob/main/PROTOCOL.md" id="protoLink" data-en="Protocol v0.1" data-zh="协议 v0.1">Protocol v0.1</a>
+</p>
+
+<div class="nums">
+<div><b>56</b><span data-en="registered cores" data-zh="登记核">registered cores</span></div>
+<div><b>38</b><span data-en="tools exported" data-zh="导出工具">tools exported</span></div>
+<div><b>35</b><span data-en="exact cores (code, lookup, compiled)" data-zh="精确核（代码、查表、编译）">exact cores (code, lookup, compiled)</span></div>
+<div><b>16</b><span data-en="protocol sections" data-zh="协议章节">protocol sections</span></div>
+</div>
+<p class="mut" data-en="27 code cores, 7 lookup, 1 compiled, 1 distilled, 20 evolved. Exact cores promise 100% inside their domain. Approximate cores report reliability and pass a verification gate, or they do not run." data-zh="代码核 27、查表 7、编译 1、蒸馏 1、进化 20。精确核域内承诺 100%。近似核报可靠性、过验算门，不过不跑。">27 code cores, 7 lookup, 1 compiled, 1 distilled, 20 evolved. Exact cores promise 100% inside their domain. Approximate cores report reliability and pass a verification gate, or they do not run.</p>
+
+<h2 data-en="Continual learning, built in" data-zh="持续学习，天然具备">Continual learning, built in</h2>
+<div class="card">
+<p data-en="Missing a capability? It becomes a new core, verified and registered into the system. Capability accumulates as the core library grows — weights do not drift at runtime, so nothing learned yesterday is forgotten today." data-zh="缺能力就做成新核，验算后登记进系统。能力积累就是核库积累——运行时不改权重，昨天学到的今天不会忘。">Missing a capability? It becomes a new core, verified and registered into the system. Capability accumulates as the core library grows — weights do not drift at runtime, so nothing learned yesterday is forgotten today.</p>
+<p class="mut" data-en="Recent additions arrived exactly this way: a word-pool search core, a Sudoku solver, a tile-layout verifier — the library grew from 53 to 56 cores through its own lifecycle interface." data-zh="最近三颗核就是这么来的：拼词搜索、数独求解、瓷砖布局验算——核库经自己的生命周期接口从 53 长到 56。">Recent additions arrived exactly this way: a word-pool search core, a Sudoku solver, a tile-layout verifier — the library grew from 53 to 56 cores through its own lifecycle interface.</p>
+</div>
+
+<h2 data-en="The lifecycle is the core capability" data-zh="生命周期就是核心能力">The lifecycle is the core capability</h2>
+<div class="card">
+<p class="flow" data-en="propose → verify → register → deprecate / rollback" data-zh="提议 → 验算 → 登记 → 停用 / 回滚">propose → verify → register → deprecate / rollback</p>
+<p data-en="The scheduling model may propose a core. Only the shell's verification gate may register it — domain cases, out-of-domain refusals, and salt tests that catch hard-coded answers. Deprecation and rollback belong to the owner and take effect immediately, even mid-task; version pinning keeps a running task on the version it started with." data-zh="调度模型可以提议核。只有壳的验算门能登记——域内用例、域外拒绝、盐测抓写死答案。停用和回滚归用户，立即生效，任务跑一半也算；版本钉住让在跑任务用它开始时的版本跑完。">The scheduling model may propose a core. Only the shell's verification gate may register it — domain cases, out-of-domain refusals, and salt tests that catch hard-coded answers. Deprecation and rollback belong to the owner and take effect immediately, even mid-task; version pinning keeps a running task on the version it started with.</p>
+</div>
+
+<h2 data-en="See it work" data-zh="看它干活">See it work</h2>
+<div class="card">
+<p data-en="Three worked examples on the project page, replayed from real runs: longest word from a 25-letter pool, a Sudoku solved by a core the system registered for itself, and a 16×16 tiling verified tile by tile." data-zh="项目页三个复杂例子，按真实运行回放：25 字母池拼最长词、系统自己登记的核解数独、16×16 瓷砖逐块验算。">Three worked examples on the project page, replayed from real runs: longest word from a 25-letter pool, a Sudoku solved by a core the system registered for itself, and a 16×16 tiling verified tile by tile.</p>
+<p class="links">
+<a href="https://coreshell-project.github.io/coreshell/?demo=anagram" data-en="Word pool" data-zh="拼词">Word pool</a>
+<a href="https://coreshell-project.github.io/coreshell/?demo=sudoku" data-en="Sudoku" data-zh="数独">Sudoku</a>
+<a href="https://coreshell-project.github.io/coreshell/?demo=matilda" data-en="Tiling" data-zh="瓷砖">Tiling</a>
+</p>
+</div>
+
+<p class="mut" data-en="The reference implementation is open source. Protocol text is MIT; framework code is MIT+NO CLAUDE. Trained weights are not published." data-zh="参考实现已开源。协议文本 MIT，框架代码 MIT+NO CLAUDE。训练权重不发布。">The reference implementation is open source. Protocol text is MIT; framework code is MIT+NO CLAUDE. Trained weights are not published.</p>
+
+<footer data-en="CoreShell — harness hosts, skills guide, MCP connects, cores execute exactly and prove it." data-zh="核壳——harness 宿主，skill 指导，MCP 连接，核精确执行并自证。">CoreShell — harness hosts, skills guide, MCP connects, cores execute exactly and prove it.</footer>
+</main>
+<script>
+var lang=new URLSearchParams(location.search).get('lang')==='zh'?'zh':'en';
+function apply(){
+  document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+  document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.dataset[lang];});
+  document.getElementById('langBtn').textContent=lang==='zh'?'English':'中文';
+  document.getElementById('protoLink').href='https://github.com/coreshell-project/coreshell/blob/main/PROTOCOL'+(lang==='zh'?'.zh':'')+'.md';
+}
+document.getElementById('langBtn').onclick=function(){lang=lang==='zh'?'en':'zh';apply();};
+apply();
+</script>
+</body>
+</html>
